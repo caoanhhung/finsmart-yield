@@ -68,12 +68,11 @@
 
     <!-- ================= TAB 1: GỬI ĐÂU LỜI NHẤT ================= -->
     <section id="tab-best" class="space-y-5">
-      <!-- Single simple question box -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label class="block text-sm font-bold text-slate-800 mb-1.5">Bạn có bao nhiêu tiền nhàn rỗi?</label>
-            <input id="cmp-amount" type="number" value="100000000" step="1000000" oninput="onAmountChange()" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-lg font-bold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#10B981]" />
+            <label class="block text-sm font-bold text-slate-800 mb-1.5">Bạn có bao nhiêu tiền nhàn rỗi? (VNĐ)</label>
+            <input id="cmp-amount" type="text" inputmode="numeric" value="100.000.000" oninput="formatMoneyInput(this); onAmountChange()" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-lg font-bold text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#10B981]" />
             <div class="flex flex-wrap gap-1.5 mt-2">
               <button onclick="setCmpAmount(10000000)" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200">10tr</button>
               <button onclick="setCmpAmount(30000000)" class="px-2.5 py-1 text-xs font-medium rounded-lg bg-slate-100 hover:bg-slate-200">30tr</button>
@@ -111,13 +110,11 @@
         </div>
       </div>
 
-      <!-- Top 3 Quick Recommendations -->
       <div>
         <h2 class="text-sm font-bold text-slate-800 mb-2.5">Top 3 lựa chọn nhanh cho bạn</h2>
         <div id="top3-cards" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
       </div>
 
-      <!-- Cascade Combo Alert (only when top bank has a cap smaller than amount) -->
       <div id="cascade-banner" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div id="cascade-text" class="text-sm text-emerald-950"></div>
         <button onclick="downloadTopComboICS()" class="shrink-0 px-4 py-2 rounded-xl bg-[#10B981] hover:bg-emerald-600 text-white text-xs sm:text-sm font-semibold transition">
@@ -125,7 +122,6 @@
         </button>
       </div>
 
-      <!-- Detailed list (Cards on mobile, Table on desktop) -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-4 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -139,11 +135,7 @@
             <option value="big4">Chỉ Big 4 (an toàn nhất)</option>
           </select>
         </div>
-
-        <!-- Mobile Cards -->
         <div id="compare-cards-mobile" class="md:hidden divide-y divide-slate-100"></div>
-
-        <!-- Desktop Table -->
         <div class="hidden md:block overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
@@ -159,7 +151,6 @@
             <tbody id="compare-tbody-desktop" class="divide-y divide-slate-100 text-sm"></tbody>
           </table>
         </div>
-
         <div class="px-4 py-3 bg-slate-50 border-t border-slate-100 text-center">
           <button id="btn-toggle-all" onclick="toggleShowAll()" class="text-xs sm:text-sm font-semibold text-[#0F172A] hover:text-[#10B981] transition">
             Xem tất cả kênh
@@ -170,7 +161,7 @@
 
     <!-- ================= TAB 2: NÊN CHIA TIỀN SAO? ================= -->
     <section id="tab-plan" class="hidden space-y-5">
-      <!-- Part A: Smart split -->
+      <!-- Part A -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
         <div>
           <h2 class="text-base font-bold text-slate-900">1. Gợi ý chia tiền an toàn</h2>
@@ -179,15 +170,15 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1.5">Khoản tiền cần chia (VNĐ)</label>
-            <input id="spl-amount" type="number" value="100000000" step="1000000" oninput="renderPlanTab()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold" />
+            <input id="spl-amount" type="text" inputmode="numeric" value="200.000.000" oninput="formatMoneyInput(this); renderPlanTab()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-base focus:outline-none focus:ring-2 focus:ring-[#10B981]" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1.5">Tiền dự phòng đã có sẵn (VNĐ)</label>
-            <input id="spl-emergency" type="number" value="50000000" step="1000000" oninput="renderPlanTab()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold" />
+            <input id="spl-emergency" type="text" inputmode="numeric" value="50.000.000" oninput="formatMoneyInput(this); renderPlanTab()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-base focus:outline-none focus:ring-2 focus:ring-[#10B981]" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1.5">Tính cách giữ tiền của bạn</label>
-            <select id="spl-risk" onchange="renderPlanTab()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-medium text-sm">
+            <select id="spl-risk" onchange="renderPlanTab()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-medium text-sm h-[46px]">
               <option value="max">Muốn lãi cao nhất (đã có dự phòng)</option>
               <option value="noltem">Hay tiêu lẹm (khóa lại cho chắc)</option>
               <option value="balanced" selected>Cân bằng (an toàn + sinh lời)</option>
@@ -195,24 +186,25 @@
             </select>
           </div>
         </div>
-        <div id="split-result" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1"></div>
+        <div id="split-explain" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5"></div>
+        <div id="split-result" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
       </div>
 
-      <!-- Part B: Early withdrawal synced with real rates & user amount -->
+      <!-- Part B: Same 6-month apples-to-apples comparison -->
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
         <div>
-          <h2 class="text-base font-bold text-slate-900">2. Nếu lỡ cần rút gấp thì thiệt bao nhiêu?</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Rút trước hạn sẽ khiến lãi suất cả sổ rơi về khoảng <strong>0,1%/năm</strong>. Thử so sánh 3 cách gửi bên dưới:</p>
+          <h2 class="text-base font-bold text-slate-900">2. So sánh nếu lỡ rút gấp giữa chừng</h2>
+          <p id="early-scenario-desc" class="text-xs text-slate-600 mt-0.5"></p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Giả sử cần rút gấp (VNĐ)</label>
-            <input id="ear-withdraw" type="number" value="25000000" step="1000000" oninput="renderPlanTab()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold" />
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Số tiền giả sử cần rút gấp (VNĐ)</label>
+            <input id="ear-withdraw" type="text" inputmode="numeric" value="50.000.000" oninput="formatMoneyInput(this); renderPlanTab()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-bold text-base focus:outline-none focus:ring-2 focus:ring-[#10B981]" />
             <p class="text-[11px] text-slate-400 mt-1">Tự động giới hạn tối đa bằng khoản tiền cần chia ở trên.</p>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Rút vào thời điểm nào? (trong kỳ hạn 6 tháng)</label>
-            <select id="ear-month" onchange="renderPlanTab()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-medium text-sm">
+            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Thời điểm rút gấp (trong kỳ hạn 6 tháng)</label>
+            <select id="ear-month" onchange="renderPlanTab()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-medium text-sm h-[46px]">
               <option value="1">Sau 1 tháng</option>
               <option value="2">Sau 2 tháng</option>
               <option value="3" selected>Sau 3 tháng</option>
@@ -221,7 +213,8 @@
             </select>
           </div>
         </div>
-        <div id="early-result" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-1"></div>
+        <div id="early-result" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+        <div id="early-conclusion" class="text-xs sm:text-sm text-emerald-950 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3"></div>
       </div>
     </section>
 
@@ -235,7 +228,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
             <div class="text-xs font-bold text-slate-800">1. Tiền mặt / Dự phòng</div>
-            <input id="sim-cash" type="number" step="1000000" oninput="saveSimAndRender()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
+            <input id="sim-cash" type="text" inputmode="numeric" oninput="formatMoneyInput(this); saveSimAndRender()" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white font-bold text-sm" />
             <div class="flex items-center justify-between text-xs text-slate-600">
               <span>Lãi/năm (%):</span>
               <input id="sim-cash-rate" type="number" step="0.1" oninput="saveSimAndRender()" class="w-20 px-2 py-1 rounded-md border border-slate-300 bg-white font-semibold text-right" />
@@ -243,7 +236,7 @@
           </div>
           <div class="p-3.5 rounded-xl bg-blue-50/60 border border-blue-200 space-y-2">
             <div class="text-xs font-bold text-blue-900">2. Rút linh hoạt / Ví</div>
-            <input id="sim-flex" type="number" step="1000000" oninput="saveSimAndRender()" class="w-full px-3 py-2 rounded-lg border border-blue-200 bg-white font-bold text-sm" />
+            <input id="sim-flex" type="text" inputmode="numeric" oninput="formatMoneyInput(this); saveSimAndRender()" class="w-full px-3 py-2 rounded-lg border border-blue-200 bg-white font-bold text-sm" />
             <div class="flex items-center justify-between text-xs text-blue-800">
               <span>Lãi/năm (%):</span>
               <input id="sim-flex-rate" type="number" step="0.1" oninput="saveSimAndRender()" class="w-20 px-2 py-1 rounded-md border border-blue-200 bg-white font-semibold text-right" />
@@ -251,7 +244,7 @@
           </div>
           <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-2">
             <div class="text-xs font-bold text-emerald-900">3. Gửi có kỳ hạn</div>
-            <input id="sim-lock" type="number" step="1000000" oninput="saveSimAndRender()" class="w-full px-3 py-2 rounded-lg border border-emerald-200 bg-white font-bold text-sm" />
+            <input id="sim-lock" type="text" inputmode="numeric" oninput="formatMoneyInput(this); saveSimAndRender()" class="w-full px-3 py-2 rounded-lg border border-emerald-200 bg-white font-bold text-sm" />
             <div class="flex items-center justify-between text-xs text-emerald-800">
               <span>Lãi/năm (%):</span>
               <input id="sim-lock-rate" type="number" step="0.1" oninput="saveSimAndRender()" class="w-20 px-2 py-1 rounded-md border border-emerald-200 bg-white font-semibold text-right" />
@@ -259,7 +252,7 @@
           </div>
           <div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-200 space-y-2">
             <div class="text-xs font-bold text-rose-900">4. Đang nợ / vay (nếu có)</div>
-            <input id="sim-debt" type="number" step="1000000" oninput="saveSimAndRender()" class="w-full px-3 py-2 rounded-lg border border-rose-200 bg-white font-bold text-sm" />
+            <input id="sim-debt" type="text" inputmode="numeric" oninput="formatMoneyInput(this); saveSimAndRender()" class="w-full px-3 py-2 rounded-lg border border-rose-200 bg-white font-bold text-sm" />
             <div class="flex items-center justify-between text-xs text-rose-800">
               <span>Lãi vay (%):</span>
               <input id="sim-debt-rate" type="number" step="0.1" oninput="saveSimAndRender()" class="w-20 px-2 py-1 rounded-md border border-rose-200 bg-white font-semibold text-right" />
@@ -351,7 +344,22 @@
     let showAllRows = false;
     let lastCombo = [];
 
+    // Helpers for dot-separated VND formatting
     const fmt = (n) => Math.round(n).toLocaleString('vi-VN') + ' đ';
+    const fmtNum = (n) => {
+      const val = Math.round(Number(n) || 0);
+      return val === 0 ? '0' : val.toLocaleString('vi-VN');
+    };
+    const parseMoney = (elOrVal) => {
+      const raw = typeof elOrVal === 'string' ? elOrVal : (elOrVal?.value || '0');
+      const digits = raw.replace(/\D/g, '');
+      return digits ? Number(digits) : 0;
+    };
+    function formatMoneyInput(el) {
+      const num = parseMoney(el.value);
+      el.value = num === 0 && el.value.trim() === '' ? '' : num.toLocaleString('vi-VN');
+    }
+
     const addMonths = (d, m) => { const dt = new Date(d); dt.setMonth(dt.getMonth() + Number(m)); return dt; };
     const fmtDate = (d) => { const dt = new Date(d); return `${String(dt.getDate()).padStart(2,'0')}/${String(dt.getMonth()+1).padStart(2,'0')}/${dt.getFullYear()}`; };
 
@@ -421,14 +429,15 @@
     }
 
     function setCmpAmount(val) {
-      document.getElementById('cmp-amount').value = val;
+      document.getElementById('cmp-amount').value = fmtNum(val);
       onAmountChange();
     }
 
     function onAmountChange() {
-      const amt = Math.max(0, Number(document.getElementById('cmp-amount').value || 0));
-      document.getElementById('spl-amount').value = amt;
-      document.getElementById('ear-withdraw').value = Math.min(amt, Math.max(5000000, Math.round(amt * 0.25 / 1000000) * 1000000));
+      const amt = parseMoney(document.getElementById('cmp-amount'));
+      document.getElementById('spl-amount').value = fmtNum(amt);
+      const suggestedW = Math.min(amt, Math.max(5000000, Math.round(amt * 0.25 / 1000000) * 1000000));
+      document.getElementById('ear-withdraw').value = fmtNum(suggestedW);
       renderAll();
     }
 
@@ -443,10 +452,7 @@
       renderAll();
     }
 
-    function toggleShowAll() {
-      showAllRows = !showAllRows;
-      renderBestTab();
-    }
+    function toggleShowAll() { showAllRows = !showAllRows; renderBestTab(); }
 
     function renderAll() {
       saveLocal();
@@ -456,12 +462,8 @@
     }
 
     function badgeHtml(item) {
-      if (item.isOverridden) {
-        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-purple-50 text-purple-700">Bạn đã sửa</span>`;
-      }
-      if (item.confidence === 'verified') {
-        return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-50 text-emerald-700">Đã kiểm chứng</span>`;
-      }
+      if (item.isOverridden) return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-purple-50 text-purple-700">Bạn đã sửa</span>`;
+      if (item.confidence === 'verified') return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-50 text-emerald-700">Đã kiểm chứng</span>`;
       return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-50 text-amber-700">Tham khảo</span>`;
     }
 
@@ -488,7 +490,7 @@
     }
 
     function renderBestTab() {
-      const amount = Math.max(0, Number(document.getElementById('cmp-amount').value || 0));
+      const amount = parseMoney(document.getElementById('cmp-amount'));
       const onlyMine = document.getElementById('cmp-only-mine').checked;
       const isOld = document.getElementById('cmp-old-customer').checked;
       const typeFilter = document.getElementById('cmp-filter-type').value;
@@ -496,7 +498,6 @@
 
       document.getElementById('cmp-maturity-date').textContent = fmtDate(addMonths(new Date(), selectedTerm));
 
-      // Top 3 cards always use user's onlyMine + isOld toggle
       const poolAll = evaluateList(amount, selectedTerm, isOld, onlyMine, 'all');
       const topHighest = poolAll[0];
       const topFlex = poolAll.find(b => b.type === 'auto');
@@ -507,7 +508,6 @@
         renderTopCard('Rút lúc nào cũng được', 'border-blue-200', 'bg-blue-100 text-blue-800', topFlex, selectedTerm) +
         renderTopCard('An toàn nhất (Big 4)', 'border-slate-200', 'bg-slate-200 text-slate-800', topBig4, selectedTerm);
 
-      // Cascade combo banner if top bank has a cap smaller than amount
       lastCombo = [];
       const banner = document.getElementById('cascade-banner');
       if (topHighest && topHighest.overflow > 0 && poolAll.length > 1) {
@@ -530,37 +530,24 @@
         banner.classList.add('hidden');
       }
 
-      // Filtered detailed list
       const list = evaluateList(amount, selectedTerm, isOld, onlyMine, typeFilter);
       const visible = showAllRows ? list : list.slice(0, 10);
 
-      // Desktop table
       document.getElementById('compare-tbody-desktop').innerHTML = visible.map((item, idx) => {
         const src = item.sourceUrl ? ` · <a href="${item.sourceUrl}" target="_blank" class="text-blue-600 underline">Nguồn</a>` : '';
         return `<tr class="hover:bg-slate-50">
           <td class="py-3 px-4">
-            <div class="font-semibold flex items-center gap-1.5">
-              ${idx === 0 ? '<span class="text-emerald-600">★</span>' : ''}${item.name}
-            </div>
-            <div class="flex items-center gap-1.5 mt-0.5">
-              ${badgeHtml(item)}
-              <span class="text-[11px] text-slate-400">${item.group || ''} · ${item.type === 'auto' ? 'Linh hoạt' : 'Kỳ hạn'}</span>
-            </div>
+            <div class="font-semibold flex items-center gap-1.5">${idx === 0 ? '<span class="text-emerald-600">★</span>' : ''}${item.name}</div>
+            <div class="flex items-center gap-1.5 mt-0.5">${badgeHtml(item)}<span class="text-[11px] text-slate-400">${item.group || ''} · ${item.type === 'auto' ? 'Linh hoạt' : 'Kỳ hạn'}</span></div>
           </td>
           <td class="py-3 px-4 font-bold text-emerald-700">${item.effRate.toFixed(2)}%</td>
           <td class="py-3 px-4 font-medium">${fmt(item.daily)}</td>
-          <td class="py-3 px-4 font-bold">
-            ${fmt(item.totalInterest)}
-            ${item.overflow > 0 ? `<div class="text-[11px] font-normal text-amber-600">Vượt trần ${fmt(item.overflow)}</div>` : ''}
-          </td>
+          <td class="py-3 px-4 font-bold">${fmt(item.totalInterest)}${item.overflow > 0 ? `<div class="text-[11px] font-normal text-amber-600">Vượt trần ${fmt(item.overflow)}</div>` : ''}</td>
           <td class="py-3 px-4 text-xs text-slate-600 max-w-xs">${item.note || ''}${src}</td>
-          <td class="py-3 px-4 text-right">
-            <button onclick="generateICS('${item.name}', ${item.usable}, ${item.effRate}, ${selectedTerm})" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white transition whitespace-nowrap">+ Nhắc lịch</button>
-          </td>
+          <td class="py-3 px-4 text-right"><button onclick="generateICS('${item.name}', ${item.usable}, ${item.effRate}, ${selectedTerm})" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white transition whitespace-nowrap">+ Nhắc lịch</button></td>
         </tr>`;
       }).join('');
 
-      // Mobile cards
       document.getElementById('compare-cards-mobile').innerHTML = visible.map((item, idx) => `
         <div class="p-4 flex flex-col gap-2">
           <div class="flex items-start justify-between gap-2">
@@ -581,12 +568,8 @@
         </div>`).join('');
 
       const btn = document.getElementById('btn-toggle-all');
-      if (list.length <= 10) {
-        btn.classList.add('hidden');
-      } else {
-        btn.classList.remove('hidden');
-        btn.textContent = showAllRows ? 'Thu gọn về Top 10' : `Xem tất cả ${list.length} kênh`;
-      }
+      btn.classList.toggle('hidden', list.length <= 10);
+      btn.textContent = showAllRows ? 'Thu gọn về Top 10' : `Xem tất cả ${list.length} kênh`;
     }
 
     function downloadTopComboICS() {
@@ -604,7 +587,7 @@
         `DTSTART:${ds(remind)}`,
         `DTEND:${ds(new Date(remind.getTime()+3600000))}`,
         `SUMMARY:Sắp tới ngày rút tiền: ${name} (${fmt(amount)})`,
-        `DESCRIPTION:Ngày đến hạn: ${fmtDate(end)} | Lãi suất: ${rate}%/năm. Kiểm tra tái tục hoặc chuyển nơi lãi cao hơn.`,
+        `DESCRIPTION:Ngày đến hạn: ${fmtDate(end)} | Lãi suất: ${rate}%/năm.`,
         'END:VEVENT','END:VCALENDAR'
       ].join('\r\n');
       const a = document.createElement('a');
@@ -614,13 +597,12 @@
     }
 
     function renderPlanTab() {
-      const amount = Math.max(0, Number(document.getElementById('spl-amount').value || 0));
-      const emergency = Math.max(0, Number(document.getElementById('spl-emergency').value || 0));
+      const amount = parseMoney(document.getElementById('spl-amount'));
+      const emergency = parseMoney(document.getElementById('spl-emergency'));
       const risk = document.getElementById('spl-risk').value;
       const isOld = document.getElementById('cmp-old-customer').checked;
       const onlyMine = document.getElementById('cmp-only-mine').checked;
 
-      // Sync real rates from Tab 1 data!
       const pool6 = evaluateList(amount || 100000000, 6, isOld, onlyMine, 'all');
       const bestLock = pool6.find(b => b.type === 'bank') || pool6[0];
       const bestFlex = pool6.find(b => b.type === 'auto') || pool6[0];
@@ -628,69 +610,116 @@
       const flexRate = bestFlex ? bestFlex.effRate : 4.7;
 
       let lockPct = 0.75;
-      if (risk === 'max') lockPct = emergency >= 50000000 ? 1.0 : 0.85;
-      if (risk === 'noltem') lockPct = 0.9;
-      if (risk === 'liquid') lockPct = 0.3;
+      let reason = 'Cân bằng 75% hưởng lãi cao và 25% sẵn sàng rút khi có việc gấp.';
+      if (risk === 'max') {
+        lockPct = emergency >= 50000000 ? 1.0 : 0.85;
+        reason = emergency >= 50000000
+          ? `Vì bạn đã có sẵn ${fmt(emergency)} tiền dự phòng, bạn có thể khóa toàn bộ ${fmt(amount)} ở kỳ hạn 6 tháng để lấy lãi tối đa.`
+          : `Tiền dự phòng hiện có còn mỏng, nên giữ lại 15% rút linh hoạt cho an toàn.`;
+      } else if (risk === 'noltem') {
+        lockPct = 0.9;
+        reason = 'Khóa 90% giúp bạn tránh rút tiêu lẹm, chỉ để 10% cho chi tiêu phát sinh.';
+      } else if (risk === 'liquid') {
+        lockPct = 0.3;
+        reason = 'Ưu tiên 70% rút được bất cứ lúc nào để luôn chủ động tiền mặt.';
+      }
+
       const locked = amount * lockPct;
       const flex = amount - locked;
+      const lockInt = locked * (lockRate / 100) * 0.5;
+      const flexInt = flex * (flexRate / 100) * 0.5;
 
+      document.getElementById('split-explain').innerHTML = `<strong>Lý do gợi ý:</strong> ${reason} Tổng lãi dự kiến sau 6 tháng: <strong>${fmt(lockInt + flexInt)}</strong>.`;
       document.getElementById('split-result').innerHTML = `
         <div class="bg-emerald-50/60 rounded-2xl border border-emerald-200 p-4">
           <div class="text-xs font-bold text-emerald-800 uppercase">Khóa kỳ hạn 6 tháng (${Math.round(lockPct*100)}%)</div>
           <div class="text-2xl font-extrabold text-slate-900 mt-1">${fmt(locked)}</div>
-          <p class="text-xs text-slate-600 mt-1">Gợi ý: <strong>${bestLock ? bestLock.name : 'Kỳ hạn 6T'}</strong> (${lockRate.toFixed(2)}%/năm). Lãi dự kiến 6 tháng: <strong>${fmt(locked * (lockRate/100) * 0.5)}</strong></p>
+          <p class="text-xs text-slate-600 mt-1">Gợi ý: <strong>${bestLock ? bestLock.name : 'Kỳ hạn 6T'}</strong> (${lockRate.toFixed(2)}%/năm) • Lãi 6T: <strong>${fmt(lockInt)}</strong></p>
         </div>
         <div class="bg-blue-50/60 rounded-2xl border border-blue-200 p-4">
           <div class="text-xs font-bold text-blue-800 uppercase">Để rút ngay được (${Math.round((1-lockPct)*100)}%)</div>
           <div class="text-2xl font-extrabold text-slate-900 mt-1">${fmt(flex)}</div>
-          <p class="text-xs text-slate-600 mt-1">Gợi ý: <strong>${bestFlex ? bestFlex.name : 'Sinh lời mỗi ngày'}</strong> (${flexRate.toFixed(2)}%/năm). Lãi dự kiến 6 tháng: <strong>${fmt(flex * (flexRate/100) * 0.5)}</strong></p>
+          <p class="text-xs text-slate-600 mt-1">Gợi ý: <strong>${bestFlex ? bestFlex.name : 'Sinh lời mỗi ngày'}</strong> (${flexRate.toFixed(2)}%/năm) • Lãi 6T: <strong>${fmt(flexInt)}</strong></p>
         </div>`;
 
-      // Early withdrawal comparison synced with real rates & user amount
-      const rawWithdraw = Math.max(0, Number(document.getElementById('ear-withdraw').value || 0));
+      // Part B: Apples-to-apples 6-month total comparison
+      const rawWithdraw = parseMoney(document.getElementById('ear-withdraw'));
       const withdraw = Math.min(amount, rawWithdraw);
+      const remain = Math.max(0, amount - withdraw);
       const month = Number(document.getElementById('ear-month').value);
+      const remainMonths = 6 - month;
 
-      const single = month < 6
+      document.getElementById('early-scenario-desc').innerHTML = month < 6
+        ? `Kịch bản: Bạn gửi <strong>${fmt(amount)}</strong> kỳ hạn 6 tháng. Sau <strong>${month} tháng</strong> cần rút gấp <strong>${fmt(withdraw)}</strong>, số còn lại (<strong>${fmt(remain)}</strong>) tiếp tục giữ đến hết tháng 6.`
+        : `Kịch bản: Bạn gửi <strong>${fmt(amount)}</strong> và giữ trọn đủ <strong>6 tháng</strong> không rút sớm.`;
+
+      // If single book is broken early, ENTIRE book falls to 0.1% for the elapsed `month` months (conservative illustration)
+      const fullNoBreak = amount * (lockRate / 100) * 0.5;
+      const single = month < 6 && withdraw > 0
         ? amount * 0.001 * (month / 12)
-        : amount * (lockRate / 100) * 0.5;
-      const ladder = month < 6
-        ? withdraw * 0.001 * (month / 12) + (amount - withdraw) * (lockRate / 100) * 0.5
-        : amount * (lockRate / 100) * 0.5;
-      const autoInt = amount * (flexRate / 100) * (month / 12);
+        : fullNoBreak;
+      const ladder = month < 6 && withdraw > 0
+        ? withdraw * 0.001 * (month / 12) + remain * (lockRate / 100) * 0.5
+        : fullNoBreak;
+      const autoInt = month < 6 && withdraw > 0
+        ? withdraw * (flexRate / 100) * (month / 12) + remain * (flexRate / 100) * 0.5
+        : amount * (flexRate / 100) * 0.5;
 
       document.getElementById('early-result').innerHTML = `
         <div class="rounded-2xl border border-slate-200 p-4 bg-slate-50/50">
           <div class="text-xs font-semibold text-slate-500">Gửi 1 sổ lớn (${lockRate.toFixed(2)}%)</div>
           <div class="text-xl font-extrabold mt-1 ${month < 6 && withdraw > 0 ? 'text-rose-600' : 'text-emerald-700'}">${fmt(single)}</div>
-          <p class="text-xs text-slate-600 mt-1">${month < 6 && withdraw > 0 ? `Rút gấp ${fmt(withdraw)} làm mất lãi cả sổ!` : 'Giữ đủ 6 tháng hưởng trọn lãi.'}</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Tổng lãi cả 6 tháng</p>
+          <p class="text-xs text-slate-600 mt-1.5">${month < 6 && withdraw > 0 ? `Rút gấp làm rớt toàn bộ ${fmt(amount)} về lãi ~0,1%.` : 'Giữ đủ 6 tháng hưởng trọn lãi.'}</p>
         </div>
-        <div class="rounded-2xl border border-emerald-200 p-4 bg-emerald-50/40">
-          <div class="text-xs font-semibold text-emerald-800">Chia sổ nhỏ (tách phần ${fmt(withdraw)})</div>
+        <div class="rounded-2xl border-2 border-emerald-300 p-4 bg-emerald-50/40">
+          <div class="text-xs font-bold text-emerald-800">Chia 2 sổ (${fmt(withdraw)} + ${fmt(remain)})</div>
           <div class="text-xl font-extrabold mt-1 text-emerald-700">${fmt(ladder)}</div>
-          <p class="text-xs text-slate-600 mt-1">Chỉ mất lãi đúng phần rút ra, phần còn lại giữ nguyên ${lockRate.toFixed(2)}%.</p>
+          <p class="text-[11px] text-emerald-700 mt-0.5">Tổng lãi cả 6 tháng</p>
+          <p class="text-xs text-slate-600 mt-1.5">Chỉ mất lãi sổ nhỏ rút ra, sổ ${fmt(remain)} vẫn giữ nguyên ${lockRate.toFixed(2)}%.</p>
         </div>
         <div class="rounded-2xl border border-blue-200 p-4 bg-blue-50/40">
           <div class="text-xs font-semibold text-blue-800">Sinh lời mỗi ngày (${flexRate.toFixed(2)}%)</div>
           <div class="text-xl font-extrabold mt-1 text-blue-700">${fmt(autoInt)}</div>
-          <p class="text-xs text-slate-600 mt-1">Rút lúc nào cũng giữ nguyên lãi đã tích lũy sau ${month} tháng.</p>
+          <p class="text-[11px] text-blue-700 mt-0.5">Tổng lãi cả 6 tháng</p>
+          <p class="text-xs text-slate-600 mt-1.5">Rút ${fmt(withdraw)} sau ${month} tháng không mất lãi; phần còn lại vẫn sinh lời tiếp ${remainMonths} tháng.</p>
         </div>`;
+
+      const bestChoice = Math.max(single, ladder, autoInt);
+      let msg = '';
+      if (month === 6 || withdraw === 0) {
+        msg = `✅ Nếu chắc chắn giữ đủ 6 tháng, gửi kỳ hạn <strong>${lockRate.toFixed(2)}%</strong> cho tiền lãi cao nhất (<strong>${fmt(fullNoBreak)}</strong>).`;
+      } else if (ladder >= autoInt && ladder > single) {
+        msg = `💡 <strong>Kết luận:</strong> Nếu có nguy cơ rút gấp ${fmt(withdraw)}, <strong>chia sổ nhỏ</strong> giúp bạn giữ lại thêm <strong>${fmt(ladder - single)}</strong> so với gửi dồn 1 sổ lớn.`;
+      } else {
+        msg = `💡 <strong>Kết luận:</strong> Trong kịch bản này, để ở <strong>sinh lời mỗi ngày</strong> là tối ưu nhất (${fmt(autoInt)}), cao hơn gửi 1 sổ lớn <strong>${fmt(autoInt - single)}</strong>.`;
+      }
+      document.getElementById('early-conclusion').innerHTML = msg;
     }
 
     function saveSimAndRender() {
-      ['cash','cashRate','flex','flexRate','lock','lockRate','debt','debtRate'].forEach(k => {
-        const id = 'sim-' + k.replace(/([A-Z])/g, '-$1').toLowerCase();
-        sim[k] = Math.max(0, Number(document.getElementById(id).value || 0));
-      });
+      sim.cash = parseMoney(document.getElementById('sim-cash'));
+      sim.cashRate = Math.max(0, Number(document.getElementById('sim-cash-rate').value || 0));
+      sim.flex = parseMoney(document.getElementById('sim-flex'));
+      sim.flexRate = Math.max(0, Number(document.getElementById('sim-flex-rate').value || 0));
+      sim.lock = parseMoney(document.getElementById('sim-lock'));
+      sim.lockRate = Math.max(0, Number(document.getElementById('sim-lock-rate').value || 0));
+      sim.debt = parseMoney(document.getElementById('sim-debt'));
+      sim.debtRate = Math.max(0, Number(document.getElementById('sim-debt-rate').value || 0));
       saveLocal();
       renderOverview();
     }
 
     function renderOverview() {
-      ['cash','cashRate','flex','flexRate','lock','lockRate','debt','debtRate'].forEach(k => {
-        const id = 'sim-' + k.replace(/([A-Z])/g, '-$1').toLowerCase();
-        document.getElementById(id).value = sim[k] ?? 0;
-      });
+      document.getElementById('sim-cash').value = fmtNum(sim.cash);
+      document.getElementById('sim-cash-rate').value = sim.cashRate;
+      document.getElementById('sim-flex').value = fmtNum(sim.flex);
+      document.getElementById('sim-flex-rate').value = sim.flexRate;
+      document.getElementById('sim-lock').value = fmtNum(sim.lock);
+      document.getElementById('sim-lock-rate').value = sim.lockRate;
+      document.getElementById('sim-debt').value = fmtNum(sim.debt);
+      document.getElementById('sim-debt-rate').value = sim.debtRate;
+
       const totalAsset = sim.cash + sim.flex + sim.lock;
       const annualGain = sim.cash*(sim.cashRate/100) + sim.flex*(sim.flexRate/100) + sim.lock*(sim.lockRate/100);
       const avgRate = totalAsset > 0 ? (annualGain / totalAsset) * 100 : 0;
@@ -734,10 +763,7 @@
         </label>`).join('');
       document.getElementById('myapps-modal').classList.remove('hidden');
     }
-    function toggleMyApp(id, checked) {
-      myApps = checked ? [...new Set([...myApps, id])] : myApps.filter(x => x !== id);
-      renderAll();
-    }
+    function toggleMyApp(id, checked) { myApps = checked ? [...new Set([...myApps, id])] : myApps.filter(x => x !== id); renderAll(); }
     function closeMyAppsModal() { document.getElementById('myapps-modal').classList.add('hidden'); }
 
     function openRateModal() {
@@ -748,7 +774,7 @@
           <div><label class="text-[10px] text-slate-400">6 tháng (%)</label><input type="number" step="0.05" value="${b.rates[6]}" onchange="setOverride('${b.id}','6',this.value)" class="w-full px-2 py-1 border rounded-lg text-xs" /></div>
           <div><label class="text-[10px] text-slate-400">12 tháng (%)</label><input type="number" step="0.05" value="${b.rates[12]}" onchange="setOverride('${b.id}','12',this.value)" class="w-full px-2 py-1 border rounded-lg text-xs" /></div>
           <div><label class="text-[10px] text-slate-400">Ưu đãi cộng (%)</label><input type="number" step="0.05" value="${b.promoBonus}" onchange="setOverrideField('${b.id}','promoBonus',Number(this.value))" class="w-full px-2 py-1 border rounded-lg text-xs" /></div>
-          <div><label class="text-[10px] text-slate-400">Hạn mức (0=ko)</label><input type="number" value="${b.cap||0}" onchange="setOverrideField('${b.id}','cap',Number(this.value)||null)" class="w-full px-2 py-1 border rounded-lg text-xs" /></div>
+          <div><label class="text-[10px] text-slate-400">Hạn mức (0=ko)</label><input type="text" inputmode="numeric" value="${b.cap ? fmtNum(b.cap) : '0'}" oninput="formatMoneyInput(this)" onchange="setOverrideField('${b.id}','cap',parseMoney(this)||null)" class="w-full px-2 py-1 border rounded-lg text-xs" /></div>
         </div>`).join('');
       document.getElementById('rate-modal').classList.remove('hidden');
     }
