@@ -39,6 +39,9 @@ def load_existing():
     return {"updatedAt": TODAY, "banks": []}
 
 
+import time
+import urllib.error
+
 def call_gemini_with_search():
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={GEMINI_API_KEY}"
     payload = {
@@ -52,14 +55,23 @@ def call_gemini_with_search():
         headers={"Content-Type": "application/json"},
         method="POST"
     )
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    parts = data["candidates"][0]["content"]["parts"]
-    text = "".join(p.get("text", "") for p in parts)
-    match = re.search(r"\[.*\]", text, re.S)
-    if not match:
-        raise ValueError("AI không trả về mảng JSON hợp lệ.")
-    return json.loads(match.group(0))
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=90) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            parts = data["candidates"][0]["content"]["parts"]
+            text = "".join(p.get("text", "") for p in parts)
+            match = re.search(r"\[.*\]", text, re.S)
+            if not match:
+                raise ValueError("AI không trả về mảng JSON hợp lệ.")
+            return json.loads(match.group(0))
+        except urllib.error.HTTPError as e:
+            err_body = e.read().decode("utf-8", errors="ignore")
+            print(f"API HTTP {e.code} (lần {attempt + 1}): {err_body}")
+            if e.code == 429 and attempt < 2:
+                time.sleep(20 * (attempt + 1))
+                continue
+            raise
 
 
 def valid_rate(val):
