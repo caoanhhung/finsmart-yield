@@ -1,12 +1,14 @@
 import json
 import os
 import re
+import time
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone, timedelta
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 RATES_FILE = "rates.json"
-MODEL = "gemini-2.5-flash"  # Hỗ trợ Google Search Grounding, chi phí rất thấp
+MODEL = "gemini-3.5-flash-lite"  # Đã đổi từ gemini-2.5-flash theo yêu cầu API
 
 VN_TZ = timezone(timedelta(hours=7))
 TODAY = datetime.now(VN_TZ).strftime("%Y-%m-%d")
@@ -39,9 +41,6 @@ def load_existing():
     return {"updatedAt": TODAY, "banks": []}
 
 
-import time
-import urllib.error
-
 def call_gemini_with_search():
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={GEMINI_API_KEY}"
     payload = {
@@ -68,8 +67,8 @@ def call_gemini_with_search():
         except urllib.error.HTTPError as e:
             err_body = e.read().decode("utf-8", errors="ignore")
             print(f"API HTTP {e.code} (lần {attempt + 1}): {err_body}")
-            if e.code == 429 and attempt < 2:
-                time.sleep(20 * (attempt + 1))
+            if e.code in (429, 503) and attempt < 2:
+                time.sleep(30 * (attempt + 1))
                 continue
             raise
 
@@ -84,7 +83,12 @@ def main():
 
     current = load_existing()
     bank_map = {b["id"]: b for b in current.get("banks", [])}
-    updates = call_gemini_with_search()
+
+    try:
+        updates = call_gemini_with_search()
+    except Exception as e:
+        print(f"Cảnh báo: Không cập nhật được từ Gemini API ({e}). Giữ nguyên dữ liệu cũ trong {RATES_FILE}.")
+        return
 
     updated_count = 0
     for u in updates:
@@ -105,8 +109,9 @@ def main():
         if u.get("note"):
             target["note"] = str(u["note"])[:140]
         target["confidence"] = "verified" if u.get("confidence") == "verified" else "reference"
-        if u.get("sourceUrl", "").startswith("http"):
-            target["sourceUrl"] = u["sourceUrl"]
+        source_url = u.get("sourceUrl")
+        if isinstance(source_url, str) and source_url.startswith("http"):
+            target["sourceUrl"] = source_url
         if changed:
             target["updatedAt"] = TODAY
             updated_count += 1
