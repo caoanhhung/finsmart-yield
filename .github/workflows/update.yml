@@ -2,9 +2,9 @@ name: Auto Update Bank Rates
 
 on:
   schedule:
-    # 01:00 UTC = 08:00 sáng giờ Việt Nam, mỗi Thứ 2 và Thứ 5
+    # 01:00 UTC = 08:00 sáng giờ Việt Nam (UTC+7), mỗi Thứ 2 và Thứ 5
     - cron: '0 1 * * 1,4'
-  workflow_dispatch: # Cho phép bạn bấm chạy thử tay bất kỳ lúc nào
+  workflow_dispatch: # Cho phép bấm chạy thử tay bất kỳ lúc nào
 
 permissions:
   contents: write
